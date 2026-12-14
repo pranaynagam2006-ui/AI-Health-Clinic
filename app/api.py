@@ -36,6 +36,14 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         database.initialize()
+        # The hosted demo starts with the bundled, clearly synthetic sample
+        # inventory when its ephemeral database is empty. The import is
+        # idempotent and does not overwrite an existing inventory.
+        if not database.query_inventory():
+            from scripts.seed import import_csv
+
+            sample_inventory = Path(__file__).resolve().parent.parent / "data" / "sample_inventory.csv"
+            import_csv(database, sample_inventory)
         if resources["graph"] is None:
             model = llm
             llm_error = None
