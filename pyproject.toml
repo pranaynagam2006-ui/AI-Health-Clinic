@@ -12,11 +12,6 @@ dependencies = [
   "langgraph-checkpoint-sqlite==2.0.10",
   "langchain-core==0.3.40",
   "langchain-google-genai==2.0.10",
-  "langchain-ollama==0.2.3",
-  "chromadb==0.6.3",
-  "posthog==3.7.0",
-  "sentence-transformers==3.4.1",
-  "requests==2.32.3",
 ]
 
 [tool.vercel]
